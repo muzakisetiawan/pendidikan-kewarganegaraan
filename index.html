@@ -107,20 +107,28 @@
   .opt-btn.show-correct { background:rgba(6,214,160,.06); border-color:rgba(6,214,160,.3); }
   .opt-btn:disabled { cursor:default; }
 
-  /* HINT */
-  .hint-row { margin-top:4px; }
-  .btn-hint {
-    background:rgba(255,209,102,.12); border:1px solid rgba(255,209,102,.25);
-    color:var(--gold); font-family:'Sora',sans-serif; font-size:12px; font-weight:600;
+  /* PENJELASAN TOGGLE */
+  .exp-toggle-row { margin-top:4px; }
+  .btn-exp-toggle {
+    background:rgba(168,218,220,.1); border:1px solid rgba(168,218,220,.25);
+    color:var(--light-blue); font-family:'Sora',sans-serif; font-size:12px; font-weight:600;
     padding:7px 14px; border-radius:8px; cursor:pointer; transition:all .2s;
+    display:flex; align-items:center; gap:6px;
   }
-  .btn-hint:hover { background:rgba(255,209,102,.22); }
-  .hint-box {
-    margin-top:10px; background:rgba(255,209,102,.07); border-left:3px solid var(--gold);
-    border-radius:0 8px 8px 0; padding:12px 14px; font-size:13px; line-height:1.65;
-    color:#ffe8a0; display:none; animation:fadeIn .25s ease;
+  .btn-exp-toggle:hover { background:rgba(168,218,220,.18); }
+  .exp-toggle-box {
+    margin-top:10px;
+    background:rgba(168,218,220,.06);
+    border:1px solid rgba(168,218,220,.15);
+    border-left:3px solid var(--light-blue);
+    border-radius:0 10px 10px 0; padding:16px 16px; font-size:13px; line-height:1.75;
+    color:rgba(241,250,238,.85); display:none; animation:fadeIn .25s ease;
   }
-  .hint-box.open { display:block; }
+  .exp-toggle-box.open { display:block; }
+  .exp-toggle-box .exp-title {
+    font-family:'Space Mono',monospace; font-size:10px; letter-spacing:2px;
+    color:var(--light-blue); margin-bottom:10px; display:block;
+  }
 
   /* EXPLANATION */
   .exp-box {
@@ -252,217 +260,217 @@ const QS = [
   {cat:"A",cl:"cat-a",lbl:"Rumusan Pancasila 1 Juni 1945",
    q:"Siapakah yang pertama kali menyampaikan rumusan Pancasila pada sidang BPUPKI?",
    opts:["Moh. Hatta","Ir. Soekarno","Moh. Yamin","Ahmad Soebardjo"],ans:1,
-   hint:"Perhatikan nama tokoh yang identik dengan Proklamasi dan 'Lahirnya Pancasila'.",
+   hint:"Rumusan Pancasila pertama kali disampaikan oleh <strong>Ir. Soekarno</strong> pada sidang BPUPKI tanggal 1 Juni 1945. Soekarno adalah tokoh yang paling vokal mengusulkan dasar negara secara lengkap dan sistematis, sehingga tanggal tersebut diperingati sebagai Hari Lahir Pancasila. Tokoh lain seperti Moh. Yamin dan Soepomo juga menyampaikan gagasan, tetapi rumusan Soekarno-lah yang paling dikenal sebagai 'Lahirnya Pancasila'.",
    exp:"Ir. Soekarno menyampaikan rumusan Pancasila pertama kali pada sidang BPUPKI tanggal 1 Juni 1945."},
   {cat:"A",cl:"cat-a",lbl:"Rumusan Pancasila 1 Juni 1945",
    q:"Tanggal berapa Soekarno menyampaikan rumusan dasar Pancasila kepada BPUPKI?",
    opts:["17 Agustus 1945","18 Agustus 1945","1 Juni 1945","29 Mei 1945"],ans:2,
-   hint:"Tanggal ini kini diperingati sebagai Hari Lahir Pancasila.",
+   hint:"Jawaban yang benar adalah <strong>1 Juni 1945</strong>. Pada tanggal inilah Soekarno berpidato di depan sidang BPUPKI dan pertama kali mencetuskan nama 'Pancasila' sebagai dasar negara. Tanggal ini kemudian ditetapkan sebagai Hari Lahir Pancasila dan diperingati setiap tahun. Jangan tertukar dengan 17 Agustus (Proklamasi) atau 18 Agustus (pengesahan UUD 1945 oleh PPKI).",
    exp:"1 Juni 1945 adalah saat Soekarno menyampaikan 'Lahirnya Pancasila' di depan sidang BPUPKI."},
   {cat:"A",cl:"cat-a",lbl:"Rumusan Pancasila 1 Juni 1945",
    q:"Dalam rumusan Soekarno 1 Juni 1945, sila pertama berbunyi...",
    opts:["Ketuhanan Yang Maha Esa","Kebangsaan Indonesia","Persatuan Indonesia","Mufakat atau Demokrasi"],ans:1,
-   hint:"Ingat: rumusan awal dimulai dari konsep 'Bangsa', bukan 'Tuhan'.",
+   hint:"Dalam rumusan Soekarno 1 Juni 1945, sila pertama adalah <strong>Kebangsaan Indonesia</strong> — bukan Ketuhanan. Soekarno memulai dari konsep 'bangsa' sebagai fondasi. Urutan lengkapnya: (1) Kebangsaan Indonesia, (2) Internasionalisme/Peri Kemanusiaan, (3) Mufakat/Demokrasi, (4) Kesejahteraan Sosial, (5) Ketuhanan yang Berkebudayaan. Jadi sila 'Ketuhanan' ada, tetapi berada di urutan kelima dan redaksinya berbeda.",
    exp:"Sila pertama rumusan Soekarno adalah 'Kebangsaan Indonesia', berbeda dengan versi final 'Ketuhanan Yang Maha Esa'."},
   {cat:"A",cl:"cat-a",lbl:"Rumusan Pancasila 1 Juni 1945",
    q:"Sila 'Internasionalisme atau Peri Kemanusiaan' pada rumusan 1 Juni 1945 merupakan urutan ke...",
    opts:["Pertama","Kedua","Ketiga","Keempat"],ans:1,
-   hint:"Urutannya: Kebangsaan → Internasionalisme → ...",
+   hint:"Urutan lima sila dalam rumusan Soekarno 1 Juni 1945: <strong>(1) Kebangsaan Indonesia</strong>, <strong>(2) Internasionalisme atau Peri Kemanusiaan</strong>, (3) Mufakat atau Demokrasi, (4) Kesejahteraan Sosial, (5) Ketuhanan yang Berkebudayaan. Jadi 'Internasionalisme atau Peri Kemanusiaan' berada di urutan ke-<strong>2</strong>.",
    exp:"Internasionalisme atau Peri Kemanusiaan adalah sila ke-2 dalam rumusan Soekarno 1 Juni 1945."},
   {cat:"A",cl:"cat-a",lbl:"Rumusan Pancasila 1 Juni 1945",
    q:"Apa nama yang diberikan untuk rumusan Pancasila yang disampaikan Soekarno pada 1 Juni 1945?",
    opts:["Piagam Jakarta","Pancasila Sakti","Lahirnya Pancasila","Dasar Negara Merdeka"],ans:2,
-   hint:"Nama ini merujuk pada 'kelahiran' sebuah ideologi bangsa.",
+   hint:"Pidato Soekarno pada 1 Juni 1945 kemudian dikenal dengan nama <strong>'Lahirnya Pancasila'</strong>. Nama 'Pancasila' sendiri berasal dari bahasa Sansekerta: <em>panca</em> (lima) dan <em>sila</em> (prinsip/dasar). Berbeda dengan 'Piagam Jakarta' yang merupakan rumusan Panitia Sembilan pada 22 Juni 1945 — itu dokumen berbeda.",
    exp:"Rumusan Soekarno 1 Juni 1945 dikenal sebagai 'Lahirnya Pancasila', diperingati sebagai Hari Lahir Pancasila."},
   {cat:"A",cl:"cat-a",lbl:"Rumusan Pancasila 1 Juni 1945",
    q:"Dalam rumusan Soekarno 1 Juni 1945, sila kelima adalah...",
    opts:["Keadilan Sosial bagi Seluruh Rakyat","Kesejahteraan Sosial","Ketuhanan yang Berkebudayaan","Mufakat atau Demokrasi"],ans:2,
-   hint:"Ada sila tentang 'Tuhan' di rumusan awal, tapi posisi dan redaksinya berbeda dengan versi final.",
+   hint:"Sila kelima dalam rumusan awal Soekarno adalah <strong>Ketuhanan yang Berkebudayaan</strong>. Ini berbeda dengan versi final di mana 'Ketuhanan Yang Maha Esa' justru menjadi sila <em>pertama</em>. Dalam rumusan awal, sila tentang Ketuhanan sengaja diletakkan di posisi terakhir dan dihubungkan dengan nilai budaya bangsa. Setelah melalui pembahasan panjang oleh PPKI, posisi dan redaksinya diubah.",
    exp:"Sila kelima rumusan awal adalah 'Ketuhanan yang Berkebudayaan', berbeda dengan versi final 'Ketuhanan Yang Maha Esa' di sila pertama."},
 
   {cat:"B",cl:"cat-b",lbl:"Pancasila Versi Final",
    q:"Sila keempat Pancasila versi final berbunyi...",
    opts:["Keadilan Sosial bagi Seluruh Rakyat Indonesia","Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan","Mufakat atau Demokrasi","Persatuan Indonesia"],ans:1,
-   hint:"Sila ke-4 memuat kata kunci: musyawarah, hikmat, dan perwakilan.",
+   hint:"Sila ke-4 Pancasila versi final berbunyi: <strong>\"Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan.\"</strong> Sila ini mencerminkan sistem demokrasi Indonesia yang mengutamakan musyawarah mufakat, bukan voting semata. Kata 'hikmat kebijaksanaan' menunjukkan bahwa keputusan harus diambil dengan akal sehat dan nurani, bukan kepentingan pribadi.",
    exp:"Sila ke-4 versi final: 'Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan'."},
   {cat:"B",cl:"cat-b",lbl:"Pancasila Versi Final",
    q:"Urutan sila Pancasila yang benar (versi final) adalah...",
    opts:["Ketuhanan – Kemanusiaan – Persatuan – Kerakyatan – Keadilan","Persatuan – Kemanusiaan – Ketuhanan – Kerakyatan – Keadilan","Ketuhanan – Persatuan – Kemanusiaan – Kerakyatan – Keadilan","Kemanusiaan – Ketuhanan – Persatuan – Kerakyatan – Keadilan"],ans:0,
-   hint:"Akronim: Ke-Ma-Per-Ker-Ke (Ketuhanan, Kemanusiaan, Persatuan, Kerakyatan, Keadilan).",
+   hint:"Urutan resmi Pancasila versi final yang mudah diingat dengan akronim <strong>Ke-Ma-Per-Ker-Ke</strong>: <br><br>(1) <strong>Ke</strong>tuhanan Yang Maha Esa<br>(2) <strong>Ma</strong>nusiaan yang Adil dan Beradab (Ke-)<br>(3) <strong>Per</strong>satuan Indonesia<br>(4) <strong>Ker</strong>akyatan yang Dipimpin...<br>(5) <strong>Ke</strong>adilan Sosial bagi Seluruh Rakyat Indonesia",
    exp:"Urutan resmi: (1) Ketuhanan YME, (2) Kemanusiaan yang Adil & Beradab, (3) Persatuan Indonesia, (4) Kerakyatan..., (5) Keadilan Sosial..."},
   {cat:"B",cl:"cat-b",lbl:"Pancasila Versi Final",
    q:"Perbedaan sila kelima antara rumusan Soekarno 1 Juni 1945 dan versi final Pancasila adalah...",
    opts:["Tidak ada perbedaan","Versi awal 'Kesejahteraan Sosial', versi final 'Keadilan Sosial bagi Seluruh Rakyat Indonesia'","Versi awal 'Keadilan Sosial', versi final 'Kesejahteraan Rakyat'","Versi awal 'Ketuhanan yang Berkebudayaan', versi final 'Kesejahteraan Sosial'"],ans:1,
-   hint:"Awal memakai kata 'Kesejahteraan', versi final memakai kata 'Keadilan'.",
+   hint:"Sila ke-5 mengalami perubahan redaksi dari rumusan awal ke versi final: <br><br>• Rumusan Soekarno 1 Juni 1945 → <strong>\"Kesejahteraan Sosial\"</strong><br>• Versi final Pancasila → <strong>\"Keadilan Sosial bagi Seluruh Rakyat Indonesia\"</strong><br><br>Perubahan dari 'kesejahteraan' ke 'keadilan' ini mencerminkan penekanan bahwa tujuan negara bukan sekadar memberikan kemakmuran material, tetapi juga memastikan keadilan yang merata bagi seluruh rakyat tanpa terkecuali.",
    exp:"Sila ke-5 berubah dari 'Kesejahteraan Sosial' menjadi 'Keadilan Sosial bagi Seluruh Rakyat Indonesia' pada versi final."},
   {cat:"B",cl:"cat-b",lbl:"Pancasila Versi Final",
    q:"Sila 'Kemanusiaan yang Adil dan Beradab' pada versi final menggantikan rumusan Soekarno yang berbunyi...",
    opts:["Peri Kemanusiaan","Internasionalisme atau Peri Kemanusiaan","Kebangsaan Indonesia","Mufakat atau Demokrasi"],ans:1,
-   hint:"Sila ke-2 rumusan awal memuat dua konsep sekaligus: internasional dan kemanusiaan.",
+   hint:"Sila ke-2 dalam rumusan awal Soekarno berbunyi <strong>\"Internasionalisme atau Peri Kemanusiaan\"</strong>. Kata 'internasionalisme' menunjukkan cita-cita Indonesia untuk menjadi bagian dari pergaulan dunia yang damai. Dalam proses penyempurnaan, rumusan ini dipersingkat dan dipertegas menjadi <strong>\"Kemanusiaan yang Adil dan Beradab\"</strong> — lebih berfokus pada nilai kemanusiaan yang universal.",
    exp:"Rumusan 1 Juni 1945 sila ke-2 berbunyi 'Internasionalisme atau Peri Kemanusiaan', kemudian disempurnakan menjadi 'Kemanusiaan yang Adil dan Beradab'."},
 
   {cat:"C",cl:"cat-c",lbl:"Landasan Pancasila",
    q:"Pancasila sebagai dasar negara, pandangan hidup, dan ideologi bangsa termasuk dalam landasan...",
    opts:["Yuridis","Filosofis","Ideologis","Historis"],ans:2,
-   hint:"Kata kuncinya: 'ideologi bangsa' → landasan apa?",
+   hint:"Pancasila memiliki tiga landasan utama. <strong>Landasan Ideologis</strong> menempatkan Pancasila sebagai dasar negara, pandangan hidup bangsa (way of life), dan ideologi nasional. Artinya Pancasila bukan sekadar simbol, melainkan pedoman nyata dalam kehidupan bernegara — mulai dari kebijakan pemerintah hingga perilaku sehari-hari warga negara.",
    exp:"Landasan ideologis menempatkan Pancasila sebagai dasar negara, pandangan hidup, dan ideologi bangsa Indonesia."},
   {cat:"C",cl:"cat-c",lbl:"Landasan Pancasila",
    q:"Pancasila menggambarkan nilai-nilai mendasar dari budaya dan jiwa bangsa. Ini merupakan landasan...",
    opts:["Yuridis","Filosofis","Ideologis","Empiris"],ans:1,
-   hint:"Nilai dari 'jiwa' dan 'budaya' bangsa → menyentuh hakikat atau 'filsafat'.",
+   hint:"<strong>Landasan Filosofis</strong> Pancasila berarti nilai-nilai yang terkandung dalam Pancasila bukan sesuatu yang diciptakan begitu saja, melainkan digali dari budaya dan jiwa bangsa Indonesia yang telah ada ribuan tahun — seperti gotong royong, musyawarah, kepercayaan kepada Tuhan, dan rasa kemanusiaan. Landasan ini menjawab pertanyaan 'mengapa Pancasila sesuai dengan bangsa Indonesia?'",
    exp:"Landasan filosofis menunjukkan bahwa Pancasila berakar dari nilai-nilai budaya dan jiwa bangsa Indonesia yang sudah ada sejak lama."},
   {cat:"C",cl:"cat-c",lbl:"Landasan Pancasila",
    q:"Pancasila disahkan secara resmi sebagai dasar negara pada tanggal...",
    opts:["1 Juni 1945","17 Agustus 1945","18 Agustus 1945","22 Juni 1945"],ans:2,
-   hint:"Pengesahan dilakukan satu hari setelah proklamasi kemerdekaan.",
+   hint:"Pancasila disahkan pada <strong>18 Agustus 1945</strong>, sehari setelah Proklamasi Kemerdekaan (17 Agustus 1945). Pada tanggal tersebut PPKI menggelar sidang pertamanya dan mengesahkan UUD 1945 sekaligus Pancasila sebagai dasar negara. Jangan tertukar: 1 Juni 1945 = Soekarno berpidato (lahirnya gagasan), 18 Agustus 1945 = Pancasila resmi disahkan secara hukum.",
    exp:"PPKI mengesahkan Pancasila bersamaan dengan UUD 1945 pada 18 Agustus 1945, tepat sehari setelah proklamasi."},
   {cat:"C",cl:"cat-c",lbl:"Landasan Pancasila",
    q:"Lembaga yang mengesahkan Pancasila dan UUD 1945 pada 18 Agustus 1945 adalah...",
    opts:["BPUPKI","PPKI","DPR","MPR"],ans:1,
-   hint:"BPUPKI bertugas merumuskan, sedangkan lembaga ini bertugas mengesahkan.",
+   hint:"<strong>BPUPKI</strong> (Badan Penyelidik Usaha-usaha Persiapan Kemerdekaan Indonesia) bertugas <em>merumuskan</em> dasar negara dan UUD — termasuk tempat Soekarno berpidato 1 Juni 1945. Sedangkan <strong>PPKI</strong> (Panitia Persiapan Kemerdekaan Indonesia) dibentuk setelahnya untuk <em>mengesahkan</em> hasil rumusan tersebut. PPKI-lah yang pada 18 Agustus 1945 resmi mengesahkan Pancasila dan UUD 1945.",
    exp:"PPKI (Panitia Persiapan Kemerdekaan Indonesia) mengesahkan Pancasila dan UUD 1945 pada 18 Agustus 1945."},
   {cat:"C",cl:"cat-c",lbl:"Landasan Pancasila",
    q:"Landasan hukum (yuridis) Pancasila berkaitan dengan...",
    opts:["Nilai-nilai budaya bangsa","Pengesahan resmi Pancasila sebagai dasar negara oleh PPKI","Pidato Soekarno pada 1 Juni 1945","Ideologi komunis yang ditolak"],ans:1,
-   hint:"Landasan yuridis = landasan hukum = ada dokumen atau lembaga yang mengesahkan.",
+   hint:"<strong>Landasan Yuridis</strong> berkaitan dengan aspek hukum — yaitu pengesahan resmi Pancasila oleh lembaga berwenang (PPKI) pada 18 Agustus 1945, bersamaan dengan UUD 1945. Dengan pengesahan itu, Pancasila bukan lagi sekadar gagasan atau nilai budaya, melainkan menjadi hukum tertinggi yang mengikat seluruh warga negara dan penyelenggara negara.",
    exp:"Landasan yuridis adalah pengesahan resmi Pancasila oleh PPKI pada 18 Agustus 1945, menjadikan Pancasila sah secara hukum."},
 
   {cat:"D",cl:"cat-d",lbl:"Kekuatan, Kelemahan & Tantangan",
    q:"Berikut yang BUKAN merupakan kekuatan bangsa Indonesia adalah...",
    opts:["Letak geografis strategis","Sumber daya alam melimpah","Rendahnya kualitas SDM","Bonus demografi usia produktif"],ans:2,
-   hint:"Cari pilihan yang terdengar 'negatif' — kekuatan mestinya sesuatu yang menguntungkan.",
+   hint:"<strong>Kekuatan</strong> adalah hal positif yang dimiliki bangsa. <strong>Kelemahan</strong> adalah kekurangan dari dalam. Rendahnya kualitas SDM (Sumber Daya Manusia) jelas merupakan <em>kelemahan</em>, bukan kekuatan. Contoh nyatanya: masih banyak tenaga kerja Indonesia yang belum terampil sehingga kalah bersaing dengan tenaga kerja asing.",
    exp:"Rendahnya kualitas SDM adalah KELEMAHAN bangsa Indonesia, bukan kekuatan."},
   {cat:"D",cl:"cat-d",lbl:"Kekuatan, Kelemahan & Tantangan",
    q:"Maraknya KKN dan pungutan liar termasuk dalam kategori...",
    opts:["Kekuatan bangsa","Kelemahan bangsa","Tantangan era global","Peluang bangsa"],ans:1,
-   hint:"KKN (korupsi, kolusi, nepotisme) bersifat negatif dan bersumber dari dalam negeri.",
+   hint:"<strong>KKN</strong> adalah singkatan dari Korupsi, Kolusi, dan Nepotisme. Ini termasuk <em>kelemahan</em> bangsa karena bersumber dari dalam negeri (masalah moral dan sistem) dan merusak kepercayaan publik serta kinerja pemerintahan. Contoh: pejabat yang menerima suap, memilih keluarganya untuk jabatan tertentu, atau memungut biaya tidak resmi dari masyarakat.",
    exp:"Maraknya KKN dan pungutan liar adalah kelemahan internal bangsa Indonesia yang harus diatasi."},
   {cat:"D",cl:"cat-d",lbl:"Kekuatan, Kelemahan & Tantangan",
    q:"Pengaruh ideologi asing terhadap nilai-nilai Pancasila termasuk dalam...",
    opts:["Kekuatan bangsa","Kelemahan bangsa","Tantangan bangsa","Peluang bangsa"],ans:2,
-   hint:"Faktor ini datang dari luar negeri → bukan kelemahan internal.",
+   hint:"Pengaruh ideologi asing (seperti komunisme, liberalisme ekstrem, atau fundamentalisme) termasuk <em>tantangan</em> — bukan kelemahan internal — karena datang dari luar Indonesia. Tantangan ini nyata: banyak anak muda yang terpapar ideologi asing melalui media sosial dan internet, sehingga nilai-nilai Pancasila perlu terus diperkuat.",
    exp:"Pengaruh ideologi asing adalah tantangan yang harus dihadapi agar Pancasila tetap menjadi pedoman bangsa."},
   {cat:"D",cl:"cat-d",lbl:"Kekuatan, Kelemahan & Tantangan",
    q:"Indonesia sebagai negara kepulauan memiliki potensi kekuatan besar di bidang...",
    opts:["Pertanian pegunungan","Maritim","Pertambangan batu bara","Pariwisata pegunungan"],ans:1,
-   hint:"Negara kepulauan = dikelilingi lautan → potensi sektor apa?",
+   hint:"Indonesia adalah negara kepulauan (archipelago) terbesar di dunia dengan lebih dari 17.000 pulau dan garis pantai terpanjang kedua di dunia. Ini menjadikan sektor <strong>maritim</strong> sebagai kekuatan besar: potensi perikanan, jalur pelayaran strategis (Selat Malaka), wisata bahari, dan sumber energi laut. Potensi ini diistilahkan dengan sebutan 'poros maritim dunia'.",
    exp:"Sebagai negara kepulauan terbesar dunia, Indonesia memiliki potensi maritim yang sangat besar."},
   {cat:"D",cl:"cat-d",lbl:"Kekuatan, Kelemahan & Tantangan",
    q:"Individualisme yang meningkat di era globalisasi termasuk dalam...",
    opts:["Kelemahan internal bangsa","Tantangan di era global","Kekuatan bangsa","Peluang pembangunan"],ans:1,
-   hint:"Ini dampak dari globalisasi (luar), bukan faktor dari dalam negeri.",
+   hint:"<strong>Individualisme</strong> adalah sikap mementingkan diri sendiri dan kurang peduli terhadap orang lain atau masyarakat. Di era globalisasi, gaya hidup individual dipromosikan oleh budaya Barat melalui media sosial dan hiburan. Ini menjadi <em>tantangan di era global</em> bagi Indonesia yang berbudaya gotong royong — karena individualisme berlawanan dengan nilai Pancasila sila ke-3 (Persatuan).",
    exp:"Meningkatnya individualisme adalah tantangan di era global yang mengikis semangat gotong royong."},
   {cat:"D",cl:"cat-d",lbl:"Kekuatan, Kelemahan & Tantangan",
    q:"Radikalisme dan intoleransi merupakan bagian dari...",
    opts:["Kekuatan bangsa","Kelemahan administrasi pemerintah","Tantangan di era global","Peluang demokrasi"],ans:2,
-   hint:"Fenomena ini muncul di banyak negara akibat globalisasi informasi yang tak terkendali.",
+   hint:"<strong>Radikalisme</strong> adalah paham yang menginginkan perubahan drastis dengan cara-cara ekstrem, seringkali dengan kekerasan. <strong>Intoleransi</strong> adalah sikap tidak menerima perbedaan, baik agama, suku, maupun pendapat. Keduanya adalah tantangan di era global karena diperkuat oleh penyebaran informasi yang cepat dan konten-konten provokatif di internet.",
    exp:"Radikalisme dan intoleransi adalah tantangan di era global yang mengancam persatuan dan nilai-nilai Pancasila."},
   {cat:"D",cl:"cat-d",lbl:"Kekuatan, Kelemahan & Tantangan",
    q:"Infrastruktur dan pembangunan yang belum merata termasuk dalam...",
    opts:["Kekuatan bangsa","Kelemahan bangsa","Tantangan global","Ancaman militer"],ans:1,
-   hint:"Ini masalah dari dalam negeri yang muncul karena pengelolaan internal yang kurang optimal.",
+   hint:"Ketimpangan infrastruktur termasuk <em>kelemahan bangsa</em> karena bersumber dari dalam negeri — yakni kurang optimalnya pengelolaan dan pemerataan pembangunan. Contoh nyata: daerah-daerah di Indonesia Timur seperti Papua, NTT, atau Kalimantan pedalaman masih kekurangan jalan, listrik, dan akses internet dibanding Pulau Jawa.",
    exp:"Ketidakmerataan infrastruktur dan pembangunan adalah kelemahan dalam negeri yang masih dibenahi pemerintah."},
   {cat:"D",cl:"cat-d",lbl:"Kekuatan, Kelemahan & Tantangan",
    q:"Penyeragaman budaya global (westernisasi) merupakan...",
    opts:["Kekuatan nasional","Kelemahan SDM","Tantangan bangsa","Peluang ekspor budaya"],ans:2,
-   hint:"Penyeragaman mengancam identitas budaya lokal dan datang dari luar → bukan kelemahan internal.",
+   hint:"<strong>Westernisasi</strong> atau penyeragaman budaya global adalah proses di mana budaya Barat (terutama AS) menyebar ke seluruh dunia melalui musik, film, fashion, dan media sosial. Ini menjadi <em>tantangan bangsa</em> karena bisa membuat generasi muda melupakan budaya lokal — seperti lebih suka budaya K-pop/Hollywood daripada seni tradisional daerah.",
    exp:"Westernisasi atau penyeragaman budaya global mengancam keberagaman dan identitas budaya bangsa Indonesia."},
   {cat:"D",cl:"cat-d",lbl:"Kekuatan, Kelemahan & Tantangan",
    q:"Kosmopolitanisme dalam konteks tantangan global berarti...",
    opts:["Kecintaan pada budaya lokal","Gaya hidup bebas tanpa batas negara yang dapat menggeser nilai lokal","Kerja sama antarnegara yang saling menguntungkan","Pengembangan teknologi global bersama"],ans:1,
-   hint:"Kosmopolitan = 'warga dunia' → tidak terikat nilai satu negara.",
+   hint:"<strong>Kosmopolitanisme</strong> secara harfiah berarti 'menjadi warga dunia'. Dalam konteks negatifnya, ini adalah gaya hidup yang tidak lagi merasa terikat oleh budaya, norma, atau nilai satu negara tertentu. Bahayanya: seseorang bisa kehilangan identitas nasional dan rasa cinta tanah air, sehingga nilai-nilai Pancasila dianggap kuno dan tidak relevan.",
    exp:"Kosmopolitanisme adalah gaya hidup bebas tanpa terikat batas negara, dapat menggeser nilai-nilai Pancasila dan lokal."},
 
   {cat:"E",cl:"cat-e",lbl:"Hak & Kewajiban WN",
    q:"Hak dan kewajiban warga negara secara umum termuat dalam pasal berapa UUD 1945?",
    opts:["Pasal 1–10","Pasal 15–25","Pasal 27–34","Pasal 35–40"],ans:2,
-   hint:"Dua angka berurutan dimulai dari 27.",
+   hint:"Hak dan kewajiban warga negara secara rinci diatur dalam <strong>Pasal 27 sampai 34 UUD 1945</strong>. Ini adalah pasal-pasal yang paling sering muncul dalam soal PKN. Perlu diingat: Pasal 26 mengatur kewarganegaraan (sebelum kelompok hak), dan Pasal 27–34 adalah inti dari hak dan kewajiban warga negara.",
    exp:"Hak dan kewajiban warga negara diatur dalam Pasal 27 hingga 34 UUD 1945."},
   {cat:"E",cl:"cat-e",lbl:"Hak & Kewajiban WN",
    q:"Pasal 26 ayat 1–2 UUD 1945 mengatur tentang...",
    opts:["Hak bekerja","Hak atas kewarganegaraan","Hak beribadah","Hak atas pendidikan"],ans:1,
-   hint:"Pasal 26 menyangkut status sebagai 'warga negara' itu sendiri.",
+   hint:"<strong>Pasal 26</strong> UUD 1945 mengatur tentang kewarganegaraan. Ayat 1 menyatakan yang menjadi warga negara ialah orang-orang bangsa Indonesia asli dan orang-orang bangsa lain yang disahkan undang-undang. Ayat 2 mengatur soal penduduk. Contoh kasus nyata: orang yang lahir di luar negeri dari kedua orang tua asing dan tidak mengurus kewarganegaraan bisa menjadi <em>stateless</em> (tanpa kewarganegaraan).",
    exp:"Pasal 26 mengatur hak atas kewarganegaraan. Contoh kasusnya: orang tanpa kewarganegaraan (stateless)."},
   {cat:"E",cl:"cat-e",lbl:"Hak & Kewajiban WN",
    q:"PHK sepihak tanpa alasan merupakan pelanggaran terhadap...",
    opts:["Pasal 27 ayat 1","Pasal 27 ayat 2","Pasal 28E ayat 3","Pasal 31 ayat 1"],ans:1,
-   hint:"PHK menyangkut masalah 'pekerjaan' → Pasal 27 ayat berapa yang mengatur pekerjaan?",
+   hint:"<strong>Pasal 27 ayat 2</strong> berbunyi: \"Tiap-tiap warga negara berhak atas pekerjaan dan penghidupan yang layak bagi kemanusiaan.\" PHK (Pemutusan Hubungan Kerja) sepihak tanpa alasan yang sah jelas melanggar hak ini karena merampas sumber penghidupan seseorang. Jangan keliru dengan Pasal 27 ayat 1 yang mengatur kesamaan di depan hukum.",
    exp:"Pasal 27 ayat 2 menjamin hak atas pekerjaan dan penghidupan layak. PHK sepihak melanggar hak ini."},
   {cat:"E",cl:"cat-e",lbl:"Hak & Kewajiban WN",
    q:"Kebebasan berpendapat dan berserikat dijamin dalam...",
    opts:["Pasal 27 ayat 1","Pasal 29 ayat 2","Pasal 28E ayat 3","Pasal 31 ayat 1"],ans:2,
-   hint:"Pasal 28 adalah pasal 'kebebasan'. Ayat 3 khusus soal berpendapat dan berserikat.",
+   hint:"<strong>Pasal 28E ayat 3</strong> UUD 1945 berbunyi: \"Setiap orang berhak atas kebebasan berserikat, berkumpul, dan mengeluarkan pendapat.\" Ini adalah hak dasar demokrasi. Contoh pelanggarannya: siswa dilarang berpendapat dalam rapat, karyawan dilarang membuat serikat pekerja, atau warga dilarang menggelar demonstrasi damai.",
    exp:"Pasal 28E ayat 3 UUD 1945 menjamin kebebasan berserikat, berkumpul, dan mengeluarkan pendapat."},
   {cat:"E",cl:"cat-e",lbl:"Hak & Kewajiban WN",
    q:"Pasal UUD 1945 yang menjamin kebebasan beribadah sesuai agama adalah...",
    opts:["Pasal 26","Pasal 27 ayat 2","Pasal 28E ayat 3","Pasal 29 ayat 2"],ans:3,
-   hint:"Pasal 29 berkaitan dengan 'agama'. Ayat 2 mengatur kebebasan beribadah.",
-   exp:"Pasal 29 ayat 2: Negara menjamin kemerdekaan tiap penduduk untuk memeluk agama dan beribadah menurut kepercayaannya."},
+   hint:"<strong>Pasal 29 ayat 2</strong> UUD 1945 berbunyi: \"Negara menjamin kemerdekaan tiap-tiap penduduk untuk memeluk agamanya masing-masing dan untuk beribadat menurut agamanya dan kepercayaannya itu.\" Contoh pelanggaran: pembakaran masjid/gereja/pura, pelarangan beribadah, atau pemaksaan berpindah agama.",
+   exp:"Pasal 29 ayat 2 menjamin kemerdekaan beragama dan beribadah bagi seluruh penduduk Indonesia."},
   {cat:"E",cl:"cat-e",lbl:"Hak & Kewajiban WN",
    q:"Hak mendapatkan pendidikan bagi setiap warga negara dijamin dalam...",
    opts:["Pasal 29 ayat 2","Pasal 31 ayat 1","Pasal 33 ayat 3","Pasal 34"],ans:1,
-   hint:"Pasal 31 berkaitan dengan 'pendidikan'.",
+   hint:"<strong>Pasal 31 ayat 1</strong> UUD 1945 berbunyi: \"Setiap warga negara berhak mendapat pendidikan.\" Kata <em>'setiap'</em> berarti tanpa pengecualian — baik kaya maupun miskin, di kota maupun desa terpencil. Ini juga menjadi dasar program wajib belajar 12 tahun dan Kartu Indonesia Pintar (KIP).",
    exp:"Pasal 31 ayat 1: setiap warga negara berhak mendapat pendidikan."},
   {cat:"E",cl:"cat-e",lbl:"Hak & Kewajiban WN",
    q:"Kewajiban mengembangkan kebudayaan nasional diatur dalam...",
    opts:["Pasal 31 ayat 1","Pasal 32 ayat 1","Pasal 33 ayat 3","Pasal 34"],ans:1,
-   hint:"Pasal 32 berkaitan dengan 'kebudayaan'.",
+   hint:"<strong>Pasal 32 ayat 1</strong> UUD 1945 berbunyi: \"Negara memajukan kebudayaan nasional Indonesia di tengah peradaban dunia...\" Ini juga menjadi kewajiban warga negara untuk turut melestarikan budaya lokal. Contoh bentuk kewajiban: mempelajari bahasa Indonesia, tidak merusak cagar budaya, dan melestarikan seni tradisional daerah.",
    exp:"Pasal 32 ayat 1 mengatur kewajiban memajukan kebudayaan nasional Indonesia di tengah peradaban dunia."},
   {cat:"E",cl:"cat-e",lbl:"Hak & Kewajiban WN",
    q:"Pengelolaan SDA untuk sebesar-besar kemakmuran rakyat diatur dalam...",
    opts:["Pasal 31 ayat 1","Pasal 32 ayat 1","Pasal 33 ayat 3","Pasal 34"],ans:2,
-   hint:"Pasal 33 berkaitan dengan 'perekonomian dan SDA'. Ayat 3 soal bumi, air, kekayaan alam.",
+   hint:"<strong>Pasal 33 ayat 3</strong> UUD 1945 berbunyi: \"Bumi dan air dan kekayaan alam yang terkandung di dalamnya dikuasai oleh negara dan dipergunakan untuk sebesar-besar kemakmuran rakyat.\" Ini menjadi dasar hukum bahwa SDA milik rakyat Indonesia, bukan perusahaan swasta asing. Penebangan hutan ilegal dan penambangan tanpa izin melanggar pasal ini.",
    exp:"Pasal 33 ayat 3: bumi, air, dan kekayaan alam dikuasai negara untuk sebesar-besar kemakmuran rakyat."},
   {cat:"E",cl:"cat-e",lbl:"Hak & Kewajiban WN",
    q:"Pasal 27 ayat 1 UUD 1945 mengatur tentang...",
    opts:["Hak atas pekerjaan layak","Persamaan kedudukan dalam hukum dan pemerintahan","Kebebasan beribadah","Hak atas pendidikan"],ans:1,
-   hint:"Ayat 1 = kesetaraan di mata hukum. Ayat 2 = pekerjaan.",
+   hint:"Perlu dibedakan dua ayat dalam <strong>Pasal 27</strong>: <br>• <strong>Ayat 1</strong>: kesamaan kedudukan di depan hukum → contoh: semua orang diperlakukan sama di pengadilan tanpa diskriminasi.<br>• <strong>Ayat 2</strong>: hak atas pekerjaan dan penghidupan layak → contoh: setiap warga berhak bekerja dan mendapat upah yang layak.",
    exp:"Pasal 27 ayat 1: segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan."},
   {cat:"E",cl:"cat-e",lbl:"Hak & Kewajiban WN",
    q:"Korupsi dana bantuan sosial merupakan pelanggaran terhadap...",
    opts:["Pasal 29 ayat 2","Pasal 31 ayat 1","Pasal 33 ayat 3","Pasal 34"],ans:3,
-   hint:"Pasal 34 berkaitan dengan jaminan sosial untuk rakyat miskin.",
+   hint:"<strong>Pasal 34</strong> UUD 1945 mengatur tentang jaminan sosial: fakir miskin dan anak-anak terlantar dipelihara oleh negara. Korupsi dana bansos adalah bentuk pengkhianatan terhadap pasal ini, karena dana yang seharusnya sampai ke rakyat miskin justru dicuri. Negara juga wajib mengembangkan sistem jaminan sosial (seperti BPJS) berdasarkan pasal ini.",
    exp:"Pasal 34 mengatur kewajiban negara memelihara fakir miskin dan jaminan sosial. Korupsi bansos melanggar kewajiban ini."},
 
   {cat:"F",cl:"cat-f",lbl:"Kasus Pengingkaran",
    q:"Seorang siswa dilarang berpendapat dalam musyawarah kelas. Hak mana yang dilanggar?",
    opts:["Pasal 29 ayat 2","Pasal 28E ayat 3","Pasal 31 ayat 1","Pasal 27 ayat 1"],ans:1,
-   hint:"Berpendapat → Pasal 28 tentang kebebasan.",
+   hint:"<strong>Pasal 28E ayat 3</strong> menjamin kebebasan berpendapat. Dalam kehidupan sekolah, musyawarah kelas atau OSIS adalah ruang demokratis — melarang siswa berbicara sama saja dengan mengekang hak konstitusionalnya. Contoh lain: guru yang membungkam opini siswa karena berbeda pandangan, atau moderator rapat yang tidak memberi kesempatan bicara.",
    exp:"Melarang seseorang berpendapat melanggar Pasal 28E ayat 3 yang menjamin kebebasan berpendapat."},
   {cat:"F",cl:"cat-f",lbl:"Kasus Pengingkaran",
    q:"Pembakaran masjid atau tempat ibadah merupakan pelanggaran terhadap pasal...",
    opts:["Pasal 26","Pasal 27 ayat 2","Pasal 29 ayat 2","Pasal 32 ayat 1"],ans:2,
-   hint:"Tempat ibadah → kebebasan beribadah → Pasal 29.",
+   hint:"<strong>Pasal 29 ayat 2</strong> menjamin kebebasan beribadah bagi SELURUH penduduk Indonesia, apapun agamanya. Pembakaran tempat ibadah (masjid, gereja, pura, vihara) adalah bentuk kekerasan dan diskriminasi agama yang secara langsung melanggar pasal ini. Indonesia mengakui 6 agama resmi dan menjamin hak pemeluknya.",
    exp:"Pembakaran tempat ibadah melanggar Pasal 29 ayat 2 yang menjamin kebebasan memeluk agama dan beribadah."},
   {cat:"F",cl:"cat-f",lbl:"Kasus Pengingkaran",
    q:"Anak putus sekolah karena diskriminasi merupakan pelanggaran terhadap...",
    opts:["Pasal 27 ayat 2","Pasal 29 ayat 2","Pasal 31 ayat 1","Pasal 33 ayat 3"],ans:2,
-   hint:"Putus sekolah = tidak mendapat pendidikan → Pasal pendidikan.",
+   hint:"<strong>Pasal 31 ayat 1</strong>: setiap warga negara berhak mendapat pendidikan. Kata 'setiap' tidak mengenal diskriminasi — suku, agama, ras, gender, atau kondisi ekonomi tidak boleh menjadi penghalang. Anak yang dipaksa putus sekolah karena diskriminasi ras atau agama adalah pelanggaran nyata hak pendidikan.",
    exp:"Pasal 31 ayat 1 menjamin hak pendidikan bagi SETIAP warga negara. Diskriminasi yang menyebabkan putus sekolah melanggar hak ini."},
   {cat:"F",cl:"cat-f",lbl:"Kasus Pengingkaran",
    q:"Perusahaan yang melakukan penebangan hutan ilegal melanggar pasal...",
    opts:["Pasal 31 ayat 1","Pasal 32 ayat 1","Pasal 33 ayat 3","Pasal 34"],ans:2,
-   hint:"Hutan = SDA → Pasal yang mengatur pengelolaan SDA untuk rakyat.",
+   hint:"<strong>Pasal 33 ayat 3</strong> menegaskan bahwa SDA (termasuk hutan) dikuasai negara untuk kemakmuran rakyat. Penebangan hutan ilegal tidak hanya merusak lingkungan, tetapi juga merampas hak rakyat atas SDA tersebut. Perusahaan yang melakukan ini bisa dikenai sanksi hukum pidana lingkungan hidup.",
    exp:"Penebangan hutan ilegal merusak SDA yang seharusnya dijaga berdasarkan Pasal 33 ayat 3."},
   {cat:"F",cl:"cat-f",lbl:"Kasus Pengingkaran",
    q:"Seseorang merusak cagar budaya dan tidak mau mempelajari bahasa Indonesia. Ia melanggar...",
    opts:["Pasal 29 ayat 2","Pasal 31 ayat 1","Pasal 32 ayat 1","Pasal 33 ayat 3"],ans:2,
-   hint:"Cagar budaya dan bahasa Indonesia → kebudayaan nasional → Pasal 32.",
+   hint:"<strong>Pasal 32 ayat 1</strong> mewajibkan negara dan warga untuk memajukan kebudayaan nasional. Merusak cagar budaya (seperti mencorat-coret prasasti bersejarah, mencuri artefak museum, atau menghancurkan bangunan bersejarah) adalah pelanggaran langsung. Selain melanggar UUD, tindakan ini juga bisa dijerat UU Cagar Budaya No. 11 Tahun 2010.",
    exp:"Pasal 32 ayat 1 mewajibkan memajukan kebudayaan nasional. Merusak cagar budaya melanggar kewajiban ini."},
   {cat:"F",cl:"cat-f",lbl:"Kasus Pengingkaran",
    q:"Orang yang kehilangan status kewarganegaraan (stateless) berkaitan dengan pasal...",
    opts:["Pasal 26","Pasal 27 ayat 1","Pasal 28E ayat 3","Pasal 29 ayat 2"],ans:0,
-   hint:"'Kewarganegaraan' langsung disebut di Pasal yang paling awal dalam kelompok hak warga negara.",
+   hint:"<strong>Pasal 26</strong> mengatur kewarganegaraan. Seseorang berstatus <em>stateless</em> (tanpa kewarganegaraan) ketika ia tidak diakui sebagai warga negara oleh negara mana pun. Ini bisa terjadi misalnya pada anak yang lahir dari perkawinan campuran yang tidak mengurus dokumen, atau orang yang melepas kewarganegaraan tanpa mendapat kewarganegaraan baru.",
    exp:"Pasal 26 ayat 1–2 mengatur hak atas kewarganegaraan. Orang tanpa kewarganegaraan (stateless) adalah contoh pelanggarannya."},
   {cat:"F",cl:"cat-f",lbl:"Kasus Pengingkaran",
    q:"Tidak adanya fasilitas sekolah di daerah terpencil merupakan pelanggaran terhadap...",
    opts:["Pasal 27 ayat 1","Pasal 28E ayat 3","Pasal 31 ayat 1","Pasal 33 ayat 3"],ans:2,
-   hint:"Fasilitas sekolah = akses pendidikan → Pasal pendidikan.",
+   hint:"<strong>Pasal 31 ayat 1</strong> menjamin hak pendidikan bagi SEMUA warga negara, termasuk yang tinggal di daerah terpencil. Tidak adanya fasilitas sekolah di daerah terpencil adalah kegagalan negara dalam memenuhi kewajiban konstitusionalnya. Ini juga menjadi alasan mengadakan program seperti sekolah satu atap, sekolah terbuka, dan guru-guru SM3T (Sarjana Mendidik di daerah Terdepan).",
    exp:"Pasal 31 ayat 1 menjamin hak pendidikan bagi SETIAP warga negara, termasuk di daerah terpencil."},
   {cat:"F",cl:"cat-f",lbl:"Kasus Pengingkaran",
    q:"Diskriminasi dalam pelayanan publik melanggar pasal...",
    opts:["Pasal 26","Pasal 27 ayat 1","Pasal 29 ayat 2","Pasal 34"],ans:1,
-   hint:"Diskriminasi = perlakuan tidak setara → persamaan di mata hukum → Pasal 27 ayat 1.",
+   hint:"<strong>Pasal 27 ayat 1</strong> menjamin persamaan kedudukan di depan hukum dan pemerintahan. Diskriminasi dalam pelayanan publik — misalnya warga miskin dilayani lebih lambat, atau kelompok etnis tertentu ditolak pelayanannya — adalah pelanggaran nyata. Semua warga negara harus mendapat pelayanan yang sama tanpa memandang status sosial, suku, atau agama.",
    exp:"Pasal 27 ayat 1 menjamin persamaan kedudukan dalam hukum dan pemerintahan. Diskriminasi layanan publik melanggar asas ini."}
 ];
 
@@ -529,11 +537,13 @@ function buildQuiz() {
         </div>
         <div class="q-text">${q.q}</div>
         <div class="options" id="opts-${i}">${opts}</div>
-        <div class="hint-row">
-          <button class="btn-hint" id="hbtn-${i}" onclick="toggleHint(${i})">💡 Lihat Hint</button>
+        <div class="exp-toggle-row">
+          <button class="btn-exp-toggle" id="hbtn-${i}" onclick="toggleHint(${i})">💡 Lihat Penjelasan Jawaban</button>
         </div>
-        <div class="hint-box" id="hbox-${i}">💡 <strong>Hint:</strong> ${q.hint}</div>
-        <div class="exp-box"  id="exp-${i}"></div>
+        <div class="exp-toggle-box" id="hbox-${i}">
+          <span class="exp-title">💡 PENJELASAN</span>${q.hint}
+        </div>
+        <div class="exp-box" id="exp-${i}"></div>
       </div>`);
   });
 
@@ -591,7 +601,7 @@ function toggleHint(qi) {
   const box = document.getElementById(`hbox-${qi}`);
   const btn = document.getElementById(`hbtn-${qi}`);
   const open = box.classList.toggle('open');
-  btn.textContent = open ? '🙈 Tutup Hint' : '💡 Lihat Hint';
+  btn.textContent = open ? '🔼 Tutup Penjelasan' : '💡 Lihat Penjelasan Jawaban';
 }
 
 function submit() {
