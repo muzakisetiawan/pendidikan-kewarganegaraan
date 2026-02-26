@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz PKN — Pancasila & UUD 1945</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E63946; --white: #F1FAEE; --light-blue: #A8DADC;
+    --blue: #457B9D; --dark: #1D3557; --gold: #FFD166;
+    --green: #06D6A0; --bg: #0f1923; --orange: #f4a261;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Sora',sans-serif; background:var(--bg); color:var(--white); min-height:100vh; }
+  body::before {
+    content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background: radial-gradient(ellipse at 15% 15%,rgba(69,123,157,.15) 0%,transparent 50%),
+                radial-gradient(ellipse at 85% 85%,rgba(230,57,70,.1) 0%,transparent 50%);
+  }
+  .container { max-width:760px; margin:0 auto; padding:24px 20px 60px; position:relative; z-index:1; }
+
+  /* HEADER */
+  .header { text-align:center; padding:48px 0 36px; }
+  .header-badge {
+    display:inline-block; background:var(--red); color:#fff;
+    font-family:'Space Mono',monospace; font-size:10px; letter-spacing:3px;
+    padding:5px 16px; margin-bottom:14px;
+    clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+  }
+  .header h1 { font-size:clamp(26px,5vw,44px); font-weight:800; line-height:1.1; }
+  .header h1 span { color:var(--gold); display:block; }
+  .header p { margin-top:10px; color:var(--light-blue); font-size:13px; opacity:.75; }
+
+  /* START */
+  #start-screen { text-align:center; }
+  .stats-row { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin:28px 0; }
+  .stat-box { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:14px; padding:14px 22px; min-width:110px; }
+  .stat-box .num { font-family:'Space Mono',monospace; font-size:26px; font-weight:700; color:var(--gold); display:block; }
+  .stat-box .lbl { font-size:10px; color:rgba(255,255,255,.45); margin-top:3px; letter-spacing:1px; }
+  .chapters { text-align:left; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:22px; margin:20px 0; }
+  .chapters h3 { font-size:10px; letter-spacing:2px; color:var(--light-blue); margin-bottom:12px; font-family:'Space Mono',monospace; }
+  .chapter-item { display:flex; align-items:center; gap:10px; padding:7px 0; border-bottom:1px solid rgba(255,255,255,.05); font-size:13px; color:rgba(255,255,255,.65); }
+  .chapter-item:last-child { border-bottom:none; }
+  .chapter-dot { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+  .btn-start {
+    background:linear-gradient(135deg,var(--red),#c1121f); color:#fff; border:none;
+    border-radius:14px; padding:15px 44px; font-family:'Sora',sans-serif;
+    font-weight:700; font-size:15px; cursor:pointer;
+    box-shadow:0 8px 24px rgba(230,57,70,.3); transition:all .2s;
+  }
+  .btn-start:hover { transform:translateY(-2px); box-shadow:0 12px 32px rgba(230,57,70,.4); }
+
+  /* STICKY BAR */
+  .sticky-bar {
+    position:sticky; top:0; z-index:100;
+    background:rgba(15,25,35,.93); backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,.07); padding:12px 0; margin-bottom:28px;
+  }
+  .sticky-inner { max-width:760px; margin:0 auto; padding:0 20px; }
+  .progress-info { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+  .progress-info span { font-family:'Space Mono',monospace; font-size:11px; color:rgba(255,255,255,.5); }
+  .score-live { font-family:'Space Mono',monospace; font-size:12px; color:var(--gold); }
+  .progress-wrap { background:rgba(255,255,255,.08); border-radius:100px; height:5px; overflow:hidden; }
+  .progress-bar { height:100%; background:linear-gradient(90deg,var(--red),var(--gold)); border-radius:100px; transition:width .4s ease; width:0%; }
+
+  /* SECTION DIVIDER */
+  .section-divider { display:flex; align-items:center; gap:12px; margin:30px 0 18px; }
+  .section-divider .line { flex:1; height:1px; background:rgba(255,255,255,.08); }
+  .section-divider .label { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:2px; padding:5px 14px; border-radius:100px; white-space:nowrap; }
+
+  /* QUESTION CARD */
+  .q-card { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:18px; padding:26px 24px; margin-bottom:14px; transition:border-color .3s; }
+  .q-card.answered-correct { border-color:rgba(6,214,160,.35); }
+  .q-card.answered-wrong   { border-color:rgba(230,57,70,.35); }
+
+  .q-top { display:flex; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap; }
+  .q-num-badge { font-family:'Space Mono',monospace; font-size:10px; font-weight:700; background:rgba(255,255,255,.1); color:rgba(255,255,255,.5); padding:4px 10px; border-radius:100px; }
+  .cat-tag { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:1.5px; padding:4px 11px; border-radius:100px; text-transform:uppercase; }
+  .cat-a { background:rgba(230,57,70,.2); color:#ff8c96; }
+  .cat-b { background:rgba(255,209,102,.2); color:#ffd166; }
+  .cat-c { background:rgba(69,123,157,.2); color:#a8dadc; }
+  .cat-d { background:rgba(6,214,160,.2); color:#06d6a0; }
+  .cat-e { background:rgba(168,218,220,.2); color:#a8dadc; }
+  .cat-f { background:rgba(244,162,97,.2); color:#f4a261; }
+  .q-text { font-size:15px; font-weight:600; line-height:1.65; color:var(--white); margin-bottom:18px; }
+
+  /* OPTIONS */
+  .options { display:grid; gap:9px; margin-bottom:14px; }
+  .opt-btn {
+    background:rgba(255,255,255,.05); border:1.5px solid rgba(255,255,255,.09);
+    border-radius:11px; padding:12px 16px; color:var(--white);
+    font-family:'Sora',sans-serif; font-size:13px; cursor:pointer;
+    text-align:left; transition:all .18s; display:flex; gap:10px; align-items:flex-start;
+  }
+  .opt-btn:hover:not(:disabled) { background:rgba(168,218,220,.1); border-color:var(--light-blue); transform:translateX(3px); }
+  .opt-letter {
+    font-family:'Space Mono',monospace; font-size:11px; font-weight:700;
+    width:20px; height:20px; min-width:20px; border-radius:5px;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(255,255,255,.1); color:var(--light-blue); margin-top:1px;
+  }
+  .opt-btn.correct { background:rgba(6,214,160,.13); border-color:var(--green); }
+  .opt-btn.correct .opt-letter { background:var(--green); color:var(--dark); }
+  .opt-btn.wrong   { background:rgba(230,57,70,.13); border-color:var(--red); }
+  .opt-btn.wrong .opt-letter   { background:var(--red); color:#fff; }
+  .opt-btn.show-correct { background:rgba(6,214,160,.06); border-color:rgba(6,214,160,.3); }
+  .opt-btn:disabled { cursor:default; }
+
+  /* HINT */
+  .hint-row { margin-top:4px; }
+  .btn-hint {
+    background:rgba(255,209,102,.12); border:1px solid rgba(255,209,102,.25);
+    color:var(--gold); font-family:'Sora',sans-serif; font-size:12px; font-weight:600;
+    padding:7px 14px; border-radius:8px; cursor:pointer; transition:all .2s;
+  }
+  .btn-hint:hover { background:rgba(255,209,102,.22); }
+  .hint-box {
+    margin-top:10px; background:rgba(255,209,102,.07); border-left:3px solid var(--gold);
+    border-radius:0 8px 8px 0; padding:12px 14px; font-size:13px; line-height:1.65;
+    color:#ffe8a0; display:none; animation:fadeIn .25s ease;
+  }
+  .hint-box.open { display:block; }
+
+  /* EXPLANATION */
+  .exp-box {
+    margin-top:10px; padding:12px 14px; border-radius:8px;
+    font-size:13px; line-height:1.65; display:none; animation:fadeIn .25s ease;
+  }
+  .exp-box.correct { background:rgba(6,214,160,.08); border-left:3px solid var(--green); color:#b2f5e8; }
+  .exp-box.wrong   { background:rgba(230,57,70,.08); border-left:3px solid var(--red); color:#ffc8cc; }
+  .exp-box.show    { display:block; }
+
+  @keyframes fadeIn { from{opacity:0;transform:translateY(-4px)} to{opacity:1;transform:translateY(0)} }
+
+  /* SUBMIT */
+  .submit-section {
+    margin-top:40px; background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.1); border-radius:20px;
+    padding:32px 28px; text-align:center;
+  }
+  .submit-section h3 { font-size:18px; font-weight:700; margin-bottom:8px; }
+  .submit-section p  { font-size:13px; color:rgba(255,255,255,.5); margin-bottom:6px; }
+  .answered-count { font-family:'Space Mono',monospace; font-size:13px; color:var(--gold); margin-bottom:24px; display:block; }
+  .btn-submit {
+    background:linear-gradient(135deg,var(--red),#c1121f); color:#fff; border:none;
+    border-radius:12px; padding:14px 40px; font-family:'Sora',sans-serif;
+    font-weight:700; font-size:15px; cursor:pointer;
+    box-shadow:0 6px 20px rgba(230,57,70,.3); transition:all .2s;
+  }
+  .btn-submit:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 10px 28px rgba(230,57,70,.4); }
+  .btn-submit:disabled { opacity:.4; cursor:not-allowed; }
+  .warn-unanswered {
+    background:rgba(255,209,102,.1); border:1px solid rgba(255,209,102,.3);
+    border-radius:10px; padding:12px 16px; font-size:13px; color:var(--gold);
+    margin-top:14px; display:none; animation:fadeIn .2s ease;
+  }
+
+  /* RESULT */
+  #result-screen { display:none; text-align:center; padding:48px 0 60px; }
+  .score-circle {
+    width:150px; height:150px; border-radius:50%; border:5px solid;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    margin:0 auto 28px;
+  }
+  .score-circle .big-num { font-family:'Space Mono',monospace; font-size:38px; font-weight:700; line-height:1; }
+  .score-circle .big-lbl { font-size:11px; opacity:.5; margin-top:4px; }
+  .result-grade { font-size:22px; font-weight:800; margin-bottom:6px; }
+  .result-sub   { font-size:13px; color:rgba(255,255,255,.45); margin-bottom:28px; }
+  .breakdown { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0 0 28px; }
+  .bx { background:rgba(255,255,255,.05); border-radius:12px; padding:14px; }
+  .bx .n { font-family:'Space Mono',monospace; font-size:22px; font-weight:700; display:block; }
+  .bx .l { font-size:10px; opacity:.45; margin-top:3px; }
+  .btn-retry {
+    background:rgba(255,255,255,.08); border:1.5px solid rgba(255,255,255,.2);
+    color:#fff; border-radius:12px; padding:12px 30px;
+    font-family:'Sora',sans-serif; font-weight:600; font-size:14px;
+    cursor:pointer; transition:all .2s;
+  }
+  .btn-retry:hover { background:rgba(255,255,255,.13); }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+
+<!-- START -->
+<div class="container">
+<div id="start-screen">
+  <div class="header">
+    <div class="header-badge">PENDIDIKAN KEWARGANEGARAAN</div>
+    <h1>Quiz PKN<span>Pancasila & UUD 1945</span></h1>
+    <p>Jawab semua soal, gunakan 💡 Hint jika perlu, lalu klik Kirim di bawah!</p>
+  </div>
+  <div class="stats-row">
+    <div class="stat-box"><span class="num">40</span><div class="lbl">TOTAL SOAL</div></div>
+    <div class="stat-box"><span class="num">6</span><div class="lbl">TOPIK</div></div>
+    <div class="stat-box"><span class="num">💡</span><div class="lbl">ADA HINTS</div></div>
+  </div>
+  <div class="chapters">
+    <h3>MATERI YANG DIUJIKAN</h3>
+    <div class="chapter-item"><div class="chapter-dot" style="background:#ff8c96"></div> A — Rumusan Dasar Pancasila 1 Juni 1945</div>
+    <div class="chapter-item"><div class="chapter-dot" style="background:#ffd166"></div> B — Lima Prinsip Dasar Pancasila (Versi Final)</div>
+    <div class="chapter-item"><div class="chapter-dot" style="background:#a8dadc"></div> C — Landasan Ideologis, Filosofis & Yuridis</div>
+    <div class="chapter-item"><div class="chapter-dot" style="background:#06d6a0"></div> D — Kekuatan, Kelemahan & Tantangan Bangsa</div>
+    <div class="chapter-item"><div class="chapter-dot" style="background:#a8dadc"></div> E — Hak & Kewajiban WN (Pasal UUD 1945)</div>
+    <div class="chapter-item"><div class="chapter-dot" style="background:#f4a261"></div> F — Contoh Kasus Pengingkaran Hak & Kewajiban</div>
+  </div>
+  <button class="btn-start" onclick="startQuiz()">🇮🇩 Mulai Quiz Sekarang</button>
+</div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz-screen" class="hidden">
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="progress-info">
+        <span id="answered-info">0 / 40 dijawab</span>
+        <span class="score-live" id="score-live">✓ 0 Benar</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+    </div>
+  </div>
+  <div class="container" id="questions-container"></div>
+</div>
+
+<!-- RESULT -->
+<div class="container">
+<div id="result-screen">
+  <div class="header">
+    <div class="header-badge">HASIL QUIZ</div>
+    <h1>Selesai!<span>📋 Rekap Nilai</span></h1>
+  </div>
+  <div class="score-circle" id="score-circle">
+    <span class="big-num" id="final-score">0</span>
+    <span class="big-lbl">dari 40</span>
+  </div>
+  <div class="result-grade" id="result-grade"></div>
+  <div class="result-sub"   id="result-sub"></div>
+  <div class="breakdown">
+    <div class="bx"><span class="n" id="r-correct" style="color:var(--green)">0</span><div class="l">BENAR</div></div>
+    <div class="bx"><span class="n" id="r-wrong"   style="color:var(--red)">0</span><div class="l">SALAH</div></div>
+    <div class="bx"><span class="n" id="r-pct"     style="color:var(--gold)">0%</span><div class="l">PERSENTASE</div></div>
+    <div class="bx"><span class="n" id="r-grade"   style="color:var(--light-blue)">-</span><div class="l">NILAI (0–100)</div></div>
+  </div>
+  <button class="btn-start" onclick="restartQuiz()" style="margin-right:10px">🔄 Ulangi Quiz</button>
+  <button class="btn-retry" onclick="restartQuiz()">Coba Lagi</button>
+</div>
+</div>
+
+<script>
+const QS = [
+  {cat:"A",cl:"cat-a",lbl:"Rumusan Pancasila 1 Juni 1945",
+   q:"Siapakah yang pertama kali menyampaikan rumusan Pancasila pada sidang BPUPKI?",
+   opts:["Moh. Hatta","Ir. Soekarno","Moh. Yamin","Ahmad Soebardjo"],ans:1,
+   hint:"Perhatikan nama tokoh yang identik dengan Proklamasi dan 'Lahirnya Pancasila'.",
+   exp:"Ir. Soekarno menyampaikan rumusan Pancasila pertama kali pada sidang BPUPKI tanggal 1 Juni 1945."},
+  {cat:"A",cl:"cat-a",lbl:"Rumusan Pancasila 1 Juni 1945",
+   q:"Tanggal berapa Soekarno menyampaikan rumusan dasar Pancasila kepada BPUPKI?",
+   opts:["17 Agustus 1945","18 Agustus 1945","1 Juni 1945","29 Mei 1945"],ans:2,
+   hint:"Tanggal ini kini diperingati sebagai Hari Lahir Pancasila.",
+   exp:"1 Juni 1945 adalah saat Soekarno menyampaikan 'Lahirnya Pancasila' di depan sidang BPUPKI."},
+  {cat:"A",cl:"cat-a",lbl:"Rumusan Pancasila 1 Juni 1945",
+   q:"Dalam rumusan Soekarno 1 Juni 1945, sila pertama berbunyi...",
+   opts:["Ketuhanan Yang Maha Esa","Kebangsaan Indonesia","Persatuan Indonesia","Mufakat atau Demokrasi"],ans:1,
+   hint:"Ingat: rumusan awal dimulai dari konsep 'Bangsa', bukan 'Tuhan'.",
+   exp:"Sila pertama rumusan Soekarno adalah 'Kebangsaan Indonesia', berbeda dengan versi final 'Ketuhanan Yang Maha Esa'."},
+  {cat:"A",cl:"cat-a",lbl:"Rumusan Pancasila 1 Juni 1945",
+   q:"Sila 'Internasionalisme atau Peri Kemanusiaan' pada rumusan 1 Juni 1945 merupakan urutan ke...",
+   opts:["Pertama","Kedua","Ketiga","Keempat"],ans:1,
+   hint:"Urutannya: Kebangsaan → Internasionalisme → ...",
+   exp:"Internasionalisme atau Peri Kemanusiaan adalah sila ke-2 dalam rumusan Soekarno 1 Juni 1945."},
+  {cat:"A",cl:"cat-a",lbl:"Rumusan Pancasila 1 Juni 1945",
+   q:"Apa nama yang diberikan untuk rumusan Pancasila yang disampaikan Soekarno pada 1 Juni 1945?",
+   opts:["Piagam Jakarta","Pancasila Sakti","Lahirnya Pancasila","Dasar Negara Merdeka"],ans:2,
+   hint:"Nama ini merujuk pada 'kelahiran' sebuah ideologi bangsa.",
+   exp:"Rumusan Soekarno 1 Juni 1945 dikenal sebagai 'Lahirnya Pancasila', diperingati sebagai Hari Lahir Pancasila."},
+  {cat:"A",cl:"cat-a",lbl:"Rumusan Pancasila 1 Juni 1945",
+   q:"Dalam rumusan Soekarno 1 Juni 1945, sila kelima adalah...",
+   opts:["Keadilan Sosial bagi Seluruh Rakyat","Kesejahteraan Sosial","Ketuhanan yang Berkebudayaan","Mufakat atau Demokrasi"],ans:2,
+   hint:"Ada sila tentang 'Tuhan' di rumusan awal, tapi posisi dan redaksinya berbeda dengan versi final.",
+   exp:"Sila kelima rumusan awal adalah 'Ketuhanan yang Berkebudayaan', berbeda dengan versi final 'Ketuhanan Yang Maha Esa' di sila pertama."},
+
+  {cat:"B",cl:"cat-b",lbl:"Pancasila Versi Final",
+   q:"Sila keempat Pancasila versi final berbunyi...",
+   opts:["Keadilan Sosial bagi Seluruh Rakyat Indonesia","Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan","Mufakat atau Demokrasi","Persatuan Indonesia"],ans:1,
+   hint:"Sila ke-4 memuat kata kunci: musyawarah, hikmat, dan perwakilan.",
+   exp:"Sila ke-4 versi final: 'Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan'."},
+  {cat:"B",cl:"cat-b",lbl:"Pancasila Versi Final",
+   q:"Urutan sila Pancasila yang benar (versi final) adalah...",
+   opts:["Ketuhanan – Kemanusiaan – Persatuan – Kerakyatan – Keadilan","Persatuan – Kemanusiaan – Ketuhanan – Kerakyatan – Keadilan","Ketuhanan – Persatuan – Kemanusiaan – Kerakyatan – Keadilan","Kemanusiaan – Ketuhanan – Persatuan – Kerakyatan – Keadilan"],ans:0,
+   hint:"Akronim: Ke-Ma-Per-Ker-Ke (Ketuhanan, Kemanusiaan, Persatuan, Kerakyatan, Keadilan).",
+   exp:"Urutan resmi: (1) Ketuhanan YME, (2) Kemanusiaan yang Adil & Beradab, (3) Persatuan Indonesia, (4) Kerakyatan..., (5) Keadilan Sosial..."},
+  {cat:"B",cl:"cat-b",lbl:"Pancasila Versi Final",
+   q:"Perbedaan sila kelima antara rumusan Soekarno 1 Juni 1945 dan versi final Pancasila adalah...",
+   opts:["Tidak ada perbedaan","Versi awal 'Kesejahteraan Sosial', versi final 'Keadilan Sosial bagi Seluruh Rakyat Indonesia'","Versi awal 'Keadilan Sosial', versi final 'Kesejahteraan Rakyat'","Versi awal 'Ketuhanan yang Berkebudayaan', versi final 'Kesejahteraan Sosial'"],ans:1,
+   hint:"Awal memakai kata 'Kesejahteraan', versi final memakai kata 'Keadilan'.",
+   exp:"Sila ke-5 berubah dari 'Kesejahteraan Sosial' menjadi 'Keadilan Sosial bagi Seluruh Rakyat Indonesia' pada versi final."},
+  {cat:"B",cl:"cat-b",lbl:"Pancasila Versi Final",
+   q:"Sila 'Kemanusiaan yang Adil dan Beradab' pada versi final menggantikan rumusan Soekarno yang berbunyi...",
+   opts:["Peri Kemanusiaan","Internasionalisme atau Peri Kemanusiaan","Kebangsaan Indonesia","Mufakat atau Demokrasi"],ans:1,
+   hint:"Sila ke-2 rumusan awal memuat dua konsep sekaligus: internasional dan kemanusiaan.",
+   exp:"Rumusan 1 Juni 1945 sila ke-2 berbunyi 'Internasionalisme atau Peri Kemanusiaan', kemudian disempurnakan menjadi 'Kemanusiaan yang Adil dan Beradab'."},
+
+  {cat:"C",cl:"cat-c",lbl:"Landasan Pancasila",
+   q:"Pancasila sebagai dasar negara, pandangan hidup, dan ideologi bangsa termasuk dalam landasan...",
+   opts:["Yuridis","Filosofis","Ideologis","Historis"],ans:2,
+   hint:"Kata kuncinya: 'ideologi bangsa' → landasan apa?",
+   exp:"Landasan ideologis menempatkan Pancasila sebagai dasar negara, pandangan hidup, dan ideologi bangsa Indonesia."},
+  {cat:"C",cl:"cat-c",lbl:"Landasan Pancasila",
+   q:"Pancasila menggambarkan nilai-nilai mendasar dari budaya dan jiwa bangsa. Ini merupakan landasan...",
+   opts:["Yuridis","Filosofis","Ideologis","Empiris"],ans:1,
+   hint:"Nilai dari 'jiwa' dan 'budaya' bangsa → menyentuh hakikat atau 'filsafat'.",
+   exp:"Landasan filosofis menunjukkan bahwa Pancasila berakar dari nilai-nilai budaya dan jiwa bangsa Indonesia yang sudah ada sejak lama."},
+  {cat:"C",cl:"cat-c",lbl:"Landasan Pancasila",
+   q:"Pancasila disahkan secara resmi sebagai dasar negara pada tanggal...",
+   opts:["1 Juni 1945","17 Agustus 1945","18 Agustus 1945","22 Juni 1945"],ans:2,
+   hint:"Pengesahan dilakukan satu hari setelah proklamasi kemerdekaan.",
+   exp:"PPKI mengesahkan Pancasila bersamaan dengan UUD 1945 pada 18 Agustus 1945, tepat sehari setelah proklamasi."},
+  {cat:"C",cl:"cat-c",lbl:"Landasan Pancasila",
+   q:"Lembaga yang mengesahkan Pancasila dan UUD 1945 pada 18 Agustus 1945 adalah...",
+   opts:["BPUPKI","PPKI","DPR","MPR"],ans:1,
+   hint:"BPUPKI bertugas merumuskan, sedangkan lembaga ini bertugas mengesahkan.",
+   exp:"PPKI (Panitia Persiapan Kemerdekaan Indonesia) mengesahkan Pancasila dan UUD 1945 pada 18 Agustus 1945."},
+  {cat:"C",cl:"cat-c",lbl:"Landasan Pancasila",
+   q:"Landasan hukum (yuridis) Pancasila berkaitan dengan...",
+   opts:["Nilai-nilai budaya bangsa","Pengesahan resmi Pancasila sebagai dasar negara oleh PPKI","Pidato Soekarno pada 1 Juni 1945","Ideologi komunis yang ditolak"],ans:1,
+   hint:"Landasan yuridis = landasan hukum = ada dokumen atau lembaga yang mengesahkan.",
+   exp:"Landasan yuridis adalah pengesahan resmi Pancasila oleh PPKI pada 18 Agustus 1945, menjadikan Pancasila sah secara hukum."},
+
+  {cat:"D",cl:"cat-d",lbl:"Kekuatan, Kelemahan & Tantangan",
+   q:"Berikut yang BUKAN merupakan kekuatan bangsa Indonesia adalah...",
+   opts:["Letak geografis strategis","Sumber daya alam melimpah","Rendahnya kualitas SDM","Bonus demografi usia produktif"],ans:2,
+   hint:"Cari pilihan yang terdengar 'negatif' — kekuatan mestinya sesuatu yang menguntungkan.",
+   exp:"Rendahnya kualitas SDM adalah KELEMAHAN bangsa Indonesia, bukan kekuatan."},
+  {cat:"D",cl:"cat-d",lbl:"Kekuatan, Kelemahan & Tantangan",
+   q:"Maraknya KKN dan pungutan liar termasuk dalam kategori...",
+   opts:["Kekuatan bangsa","Kelemahan bangsa","Tantangan era global","Peluang bangsa"],ans:1,
+   hint:"KKN (korupsi, kolusi, nepotisme) bersifat negatif dan bersumber dari dalam negeri.",
+   exp:"Maraknya KKN dan pungutan liar adalah kelemahan internal bangsa Indonesia yang harus diatasi."},
+  {cat:"D",cl:"cat-d",lbl:"Kekuatan, Kelemahan & Tantangan",
+   q:"Pengaruh ideologi asing terhadap nilai-nilai Pancasila termasuk dalam...",
+   opts:["Kekuatan bangsa","Kelemahan bangsa","Tantangan bangsa","Peluang bangsa"],ans:2,
+   hint:"Faktor ini datang dari luar negeri → bukan kelemahan internal.",
+   exp:"Pengaruh ideologi asing adalah tantangan yang harus dihadapi agar Pancasila tetap menjadi pedoman bangsa."},
+  {cat:"D",cl:"cat-d",lbl:"Kekuatan, Kelemahan & Tantangan",
+   q:"Indonesia sebagai negara kepulauan memiliki potensi kekuatan besar di bidang...",
+   opts:["Pertanian pegunungan","Maritim","Pertambangan batu bara","Pariwisata pegunungan"],ans:1,
+   hint:"Negara kepulauan = dikelilingi lautan → potensi sektor apa?",
+   exp:"Sebagai negara kepulauan terbesar dunia, Indonesia memiliki potensi maritim yang sangat besar."},
+  {cat:"D",cl:"cat-d",lbl:"Kekuatan, Kelemahan & Tantangan",
+   q:"Individualisme yang meningkat di era globalisasi termasuk dalam...",
+   opts:["Kelemahan internal bangsa","Tantangan di era global","Kekuatan bangsa","Peluang pembangunan"],ans:1,
+   hint:"Ini dampak dari globalisasi (luar), bukan faktor dari dalam negeri.",
+   exp:"Meningkatnya individualisme adalah tantangan di era global yang mengikis semangat gotong royong."},
+  {cat:"D",cl:"cat-d",lbl:"Kekuatan, Kelemahan & Tantangan",
+   q:"Radikalisme dan intoleransi merupakan bagian dari...",
+   opts:["Kekuatan bangsa","Kelemahan administrasi pemerintah","Tantangan di era global","Peluang demokrasi"],ans:2,
+   hint:"Fenomena ini muncul di banyak negara akibat globalisasi informasi yang tak terkendali.",
+   exp:"Radikalisme dan intoleransi adalah tantangan di era global yang mengancam persatuan dan nilai-nilai Pancasila."},
+  {cat:"D",cl:"cat-d",lbl:"Kekuatan, Kelemahan & Tantangan",
+   q:"Infrastruktur dan pembangunan yang belum merata termasuk dalam...",
+   opts:["Kekuatan bangsa","Kelemahan bangsa","Tantangan global","Ancaman militer"],ans:1,
+   hint:"Ini masalah dari dalam negeri yang muncul karena pengelolaan internal yang kurang optimal.",
+   exp:"Ketidakmerataan infrastruktur dan pembangunan adalah kelemahan dalam negeri yang masih dibenahi pemerintah."},
+  {cat:"D",cl:"cat-d",lbl:"Kekuatan, Kelemahan & Tantangan",
+   q:"Penyeragaman budaya global (westernisasi) merupakan...",
+   opts:["Kekuatan nasional","Kelemahan SDM","Tantangan bangsa","Peluang ekspor budaya"],ans:2,
+   hint:"Penyeragaman mengancam identitas budaya lokal dan datang dari luar → bukan kelemahan internal.",
+   exp:"Westernisasi atau penyeragaman budaya global mengancam keberagaman dan identitas budaya bangsa Indonesia."},
+  {cat:"D",cl:"cat-d",lbl:"Kekuatan, Kelemahan & Tantangan",
+   q:"Kosmopolitanisme dalam konteks tantangan global berarti...",
+   opts:["Kecintaan pada budaya lokal","Gaya hidup bebas tanpa batas negara yang dapat menggeser nilai lokal","Kerja sama antarnegara yang saling menguntungkan","Pengembangan teknologi global bersama"],ans:1,
+   hint:"Kosmopolitan = 'warga dunia' → tidak terikat nilai satu negara.",
+   exp:"Kosmopolitanisme adalah gaya hidup bebas tanpa terikat batas negara, dapat menggeser nilai-nilai Pancasila dan lokal."},
+
+  {cat:"E",cl:"cat-e",lbl:"Hak & Kewajiban WN",
+   q:"Hak dan kewajiban warga negara secara umum termuat dalam pasal berapa UUD 1945?",
+   opts:["Pasal 1–10","Pasal 15–25","Pasal 27–34","Pasal 35–40"],ans:2,
+   hint:"Dua angka berurutan dimulai dari 27.",
+   exp:"Hak dan kewajiban warga negara diatur dalam Pasal 27 hingga 34 UUD 1945."},
+  {cat:"E",cl:"cat-e",lbl:"Hak & Kewajiban WN",
+   q:"Pasal 26 ayat 1–2 UUD 1945 mengatur tentang...",
+   opts:["Hak bekerja","Hak atas kewarganegaraan","Hak beribadah","Hak atas pendidikan"],ans:1,
+   hint:"Pasal 26 menyangkut status sebagai 'warga negara' itu sendiri.",
+   exp:"Pasal 26 mengatur hak atas kewarganegaraan. Contoh kasusnya: orang tanpa kewarganegaraan (stateless)."},
+  {cat:"E",cl:"cat-e",lbl:"Hak & Kewajiban WN",
+   q:"PHK sepihak tanpa alasan merupakan pelanggaran terhadap...",
+   opts:["Pasal 27 ayat 1","Pasal 27 ayat 2","Pasal 28E ayat 3","Pasal 31 ayat 1"],ans:1,
+   hint:"PHK menyangkut masalah 'pekerjaan' → Pasal 27 ayat berapa yang mengatur pekerjaan?",
+   exp:"Pasal 27 ayat 2 menjamin hak atas pekerjaan dan penghidupan layak. PHK sepihak melanggar hak ini."},
+  {cat:"E",cl:"cat-e",lbl:"Hak & Kewajiban WN",
+   q:"Kebebasan berpendapat dan berserikat dijamin dalam...",
+   opts:["Pasal 27 ayat 1","Pasal 29 ayat 2","Pasal 28E ayat 3","Pasal 31 ayat 1"],ans:2,
+   hint:"Pasal 28 adalah pasal 'kebebasan'. Ayat 3 khusus soal berpendapat dan berserikat.",
+   exp:"Pasal 28E ayat 3 UUD 1945 menjamin kebebasan berserikat, berkumpul, dan mengeluarkan pendapat."},
+  {cat:"E",cl:"cat-e",lbl:"Hak & Kewajiban WN",
+   q:"Pasal UUD 1945 yang menjamin kebebasan beribadah sesuai agama adalah...",
+   opts:["Pasal 26","Pasal 27 ayat 2","Pasal 28E ayat 3","Pasal 29 ayat 2"],ans:3,
+   hint:"Pasal 29 berkaitan dengan 'agama'. Ayat 2 mengatur kebebasan beribadah.",
+   exp:"Pasal 29 ayat 2: Negara menjamin kemerdekaan tiap penduduk untuk memeluk agama dan beribadah menurut kepercayaannya."},
+  {cat:"E",cl:"cat-e",lbl:"Hak & Kewajiban WN",
+   q:"Hak mendapatkan pendidikan bagi setiap warga negara dijamin dalam...",
+   opts:["Pasal 29 ayat 2","Pasal 31 ayat 1","Pasal 33 ayat 3","Pasal 34"],ans:1,
+   hint:"Pasal 31 berkaitan dengan 'pendidikan'.",
+   exp:"Pasal 31 ayat 1: setiap warga negara berhak mendapat pendidikan."},
+  {cat:"E",cl:"cat-e",lbl:"Hak & Kewajiban WN",
+   q:"Kewajiban mengembangkan kebudayaan nasional diatur dalam...",
+   opts:["Pasal 31 ayat 1","Pasal 32 ayat 1","Pasal 33 ayat 3","Pasal 34"],ans:1,
+   hint:"Pasal 32 berkaitan dengan 'kebudayaan'.",
+   exp:"Pasal 32 ayat 1 mengatur kewajiban memajukan kebudayaan nasional Indonesia di tengah peradaban dunia."},
+  {cat:"E",cl:"cat-e",lbl:"Hak & Kewajiban WN",
+   q:"Pengelolaan SDA untuk sebesar-besar kemakmuran rakyat diatur dalam...",
+   opts:["Pasal 31 ayat 1","Pasal 32 ayat 1","Pasal 33 ayat 3","Pasal 34"],ans:2,
+   hint:"Pasal 33 berkaitan dengan 'perekonomian dan SDA'. Ayat 3 soal bumi, air, kekayaan alam.",
+   exp:"Pasal 33 ayat 3: bumi, air, dan kekayaan alam dikuasai negara untuk sebesar-besar kemakmuran rakyat."},
+  {cat:"E",cl:"cat-e",lbl:"Hak & Kewajiban WN",
+   q:"Pasal 27 ayat 1 UUD 1945 mengatur tentang...",
+   opts:["Hak atas pekerjaan layak","Persamaan kedudukan dalam hukum dan pemerintahan","Kebebasan beribadah","Hak atas pendidikan"],ans:1,
+   hint:"Ayat 1 = kesetaraan di mata hukum. Ayat 2 = pekerjaan.",
+   exp:"Pasal 27 ayat 1: segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan."},
+  {cat:"E",cl:"cat-e",lbl:"Hak & Kewajiban WN",
+   q:"Korupsi dana bantuan sosial merupakan pelanggaran terhadap...",
+   opts:["Pasal 29 ayat 2","Pasal 31 ayat 1","Pasal 33 ayat 3","Pasal 34"],ans:3,
+   hint:"Pasal 34 berkaitan dengan jaminan sosial untuk rakyat miskin.",
+   exp:"Pasal 34 mengatur kewajiban negara memelihara fakir miskin dan jaminan sosial. Korupsi bansos melanggar kewajiban ini."},
+
+  {cat:"F",cl:"cat-f",lbl:"Kasus Pengingkaran",
+   q:"Seorang siswa dilarang berpendapat dalam musyawarah kelas. Hak mana yang dilanggar?",
+   opts:["Pasal 29 ayat 2","Pasal 28E ayat 3","Pasal 31 ayat 1","Pasal 27 ayat 1"],ans:1,
+   hint:"Berpendapat → Pasal 28 tentang kebebasan.",
+   exp:"Melarang seseorang berpendapat melanggar Pasal 28E ayat 3 yang menjamin kebebasan berpendapat."},
+  {cat:"F",cl:"cat-f",lbl:"Kasus Pengingkaran",
+   q:"Pembakaran masjid atau tempat ibadah merupakan pelanggaran terhadap pasal...",
+   opts:["Pasal 26","Pasal 27 ayat 2","Pasal 29 ayat 2","Pasal 32 ayat 1"],ans:2,
+   hint:"Tempat ibadah → kebebasan beribadah → Pasal 29.",
+   exp:"Pembakaran tempat ibadah melanggar Pasal 29 ayat 2 yang menjamin kebebasan memeluk agama dan beribadah."},
+  {cat:"F",cl:"cat-f",lbl:"Kasus Pengingkaran",
+   q:"Anak putus sekolah karena diskriminasi merupakan pelanggaran terhadap...",
+   opts:["Pasal 27 ayat 2","Pasal 29 ayat 2","Pasal 31 ayat 1","Pasal 33 ayat 3"],ans:2,
+   hint:"Putus sekolah = tidak mendapat pendidikan → Pasal pendidikan.",
+   exp:"Pasal 31 ayat 1 menjamin hak pendidikan bagi SETIAP warga negara. Diskriminasi yang menyebabkan putus sekolah melanggar hak ini."},
+  {cat:"F",cl:"cat-f",lbl:"Kasus Pengingkaran",
+   q:"Perusahaan yang melakukan penebangan hutan ilegal melanggar pasal...",
+   opts:["Pasal 31 ayat 1","Pasal 32 ayat 1","Pasal 33 ayat 3","Pasal 34"],ans:2,
+   hint:"Hutan = SDA → Pasal yang mengatur pengelolaan SDA untuk rakyat.",
+   exp:"Penebangan hutan ilegal merusak SDA yang seharusnya dijaga berdasarkan Pasal 33 ayat 3."},
+  {cat:"F",cl:"cat-f",lbl:"Kasus Pengingkaran",
+   q:"Seseorang merusak cagar budaya dan tidak mau mempelajari bahasa Indonesia. Ia melanggar...",
+   opts:["Pasal 29 ayat 2","Pasal 31 ayat 1","Pasal 32 ayat 1","Pasal 33 ayat 3"],ans:2,
+   hint:"Cagar budaya dan bahasa Indonesia → kebudayaan nasional → Pasal 32.",
+   exp:"Pasal 32 ayat 1 mewajibkan memajukan kebudayaan nasional. Merusak cagar budaya melanggar kewajiban ini."},
+  {cat:"F",cl:"cat-f",lbl:"Kasus Pengingkaran",
+   q:"Orang yang kehilangan status kewarganegaraan (stateless) berkaitan dengan pasal...",
+   opts:["Pasal 26","Pasal 27 ayat 1","Pasal 28E ayat 3","Pasal 29 ayat 2"],ans:0,
+   hint:"'Kewarganegaraan' langsung disebut di Pasal yang paling awal dalam kelompok hak warga negara.",
+   exp:"Pasal 26 ayat 1–2 mengatur hak atas kewarganegaraan. Orang tanpa kewarganegaraan (stateless) adalah contoh pelanggarannya."},
+  {cat:"F",cl:"cat-f",lbl:"Kasus Pengingkaran",
+   q:"Tidak adanya fasilitas sekolah di daerah terpencil merupakan pelanggaran terhadap...",
+   opts:["Pasal 27 ayat 1","Pasal 28E ayat 3","Pasal 31 ayat 1","Pasal 33 ayat 3"],ans:2,
+   hint:"Fasilitas sekolah = akses pendidikan → Pasal pendidikan.",
+   exp:"Pasal 31 ayat 1 menjamin hak pendidikan bagi SETIAP warga negara, termasuk di daerah terpencil."},
+  {cat:"F",cl:"cat-f",lbl:"Kasus Pengingkaran",
+   q:"Diskriminasi dalam pelayanan publik melanggar pasal...",
+   opts:["Pasal 26","Pasal 27 ayat 1","Pasal 29 ayat 2","Pasal 34"],ans:1,
+   hint:"Diskriminasi = perlakuan tidak setara → persamaan di mata hukum → Pasal 27 ayat 1.",
+   exp:"Pasal 27 ayat 1 menjamin persamaan kedudukan dalam hukum dan pemerintahan. Diskriminasi layanan publik melanggar asas ini."}
+];
+
+const SECTIONS = [
+  {key:"A",lbl:"A — Rumusan Pancasila 1 Juni 1945",   cls:"cat-a"},
+  {key:"B",lbl:"B — Pancasila Versi Final",            cls:"cat-b"},
+  {key:"C",lbl:"C — Landasan Pancasila",               cls:"cat-c"},
+  {key:"D",lbl:"D — Kekuatan, Kelemahan & Tantangan",  cls:"cat-d"},
+  {key:"E",lbl:"E — Hak & Kewajiban WN",               cls:"cat-e"},
+  {key:"F",lbl:"F — Kasus Pengingkaran",               cls:"cat-f"},
+];
+
+let userAnswers = {};
+const TOTAL = QS.length;
+
+function updateProgress() {
+  const done = Object.keys(userAnswers).length;
+  let correct = 0;
+  for (const [i,v] of Object.entries(userAnswers))
+    if (QS[+i].ans === +v) correct++;
+  document.getElementById('answered-info').textContent = `${done} / ${TOTAL} dijawab`;
+  document.getElementById('score-live').textContent = `✓ ${correct} Benar`;
+  document.getElementById('progress-bar').style.width = `${(done/TOTAL)*100}%`;
+  document.getElementById('answered-count').textContent = `${done} dari ${TOTAL} soal sudah dijawab`;
+  document.getElementById('btn-submit').disabled = (done < TOTAL);
+}
+
+function startQuiz() {
+  userAnswers = {};
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('result-screen').style.display = 'none';
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  buildQuiz();
+  updateProgress();
+}
+
+function buildQuiz() {
+  const c = document.getElementById('questions-container');
+  c.innerHTML = '';
+  let lastCat = null;
+
+  QS.forEach((q, i) => {
+    if (q.cat !== lastCat) {
+      lastCat = q.cat;
+      const sec = SECTIONS.find(s => s.key === q.cat);
+      c.insertAdjacentHTML('beforeend', `
+        <div class="section-divider">
+          <div class="line"></div>
+          <div class="label ${sec.cls}">${sec.lbl}</div>
+          <div class="line"></div>
+        </div>`);
+    }
+    const L = ['A','B','C','D'];
+    const opts = q.opts.map((o,oi) => `
+      <button class="opt-btn" id="o-${i}-${oi}" onclick="pick(${i},${oi})">
+        <span class="opt-letter">${L[oi]}</span><span>${o}</span>
+      </button>`).join('');
+
+    c.insertAdjacentHTML('beforeend', `
+      <div class="q-card" id="card-${i}">
+        <div class="q-top">
+          <span class="q-num-badge">No. ${i+1}</span>
+          <span class="cat-tag ${q.cl}">${q.cat} — ${q.lbl}</span>
+        </div>
+        <div class="q-text">${q.q}</div>
+        <div class="options" id="opts-${i}">${opts}</div>
+        <div class="hint-row">
+          <button class="btn-hint" id="hbtn-${i}" onclick="toggleHint(${i})">💡 Lihat Hint</button>
+        </div>
+        <div class="hint-box" id="hbox-${i}">💡 <strong>Hint:</strong> ${q.hint}</div>
+        <div class="exp-box"  id="exp-${i}"></div>
+      </div>`);
+  });
+
+  c.insertAdjacentHTML('beforeend', `
+    <div class="submit-section">
+      <h3>✅ Selesaikan Quiz</h3>
+      <p>Pastikan semua soal sudah dijawab sebelum mengirim.</p>
+      <span class="answered-count" id="answered-count">0 dari ${TOTAL} soal sudah dijawab</span>
+      <div>
+        <button class="btn-submit" id="btn-submit" onclick="submit()" disabled>
+          📩 Kirim &amp; Lihat Hasil
+        </button>
+      </div>
+      <div class="warn-unanswered" id="warn-unanswered">
+        ⚠️ Masih ada soal yang belum dijawab. Scroll ke atas dan lengkapi dulu ya!
+      </div>
+    </div>`);
+}
+
+function pick(qi, oi) {
+  const q = QS[qi];
+  // reset previous selection if re-answering
+  if (userAnswers[qi] !== undefined) {
+    for (let k = 0; k < q.opts.length; k++) {
+      const b = document.getElementById(`o-${qi}-${k}`);
+      b.disabled = false;
+      b.className = 'opt-btn';
+    }
+  }
+  userAnswers[qi] = oi;
+
+  const correct = (oi === q.ans);
+  for (let k = 0; k < q.opts.length; k++) {
+    const b = document.getElementById(`o-${qi}-${k}`);
+    b.disabled = true;
+    if (k === q.ans && !correct) b.classList.add('show-correct');
+    if (k === oi && correct)  b.classList.add('correct');
+    if (k === oi && !correct) b.classList.add('wrong');
+    if (k === q.ans && correct) b.classList.add('correct');
+  }
+
+  const exp = document.getElementById(`exp-${qi}`);
+  exp.className = `exp-box ${correct?'correct':'wrong'} show`;
+  exp.innerHTML = correct
+    ? `✅ <strong>Benar!</strong> ${q.exp}`
+    : `❌ <strong>Salah.</strong> ${q.exp}`;
+
+  document.getElementById(`card-${qi}`).className =
+    `q-card ${correct?'answered-correct':'answered-wrong'}`;
+
+  updateProgress();
+}
+
+function toggleHint(qi) {
+  const box = document.getElementById(`hbox-${qi}`);
+  const btn = document.getElementById(`hbtn-${qi}`);
+  const open = box.classList.toggle('open');
+  btn.textContent = open ? '🙈 Tutup Hint' : '💡 Lihat Hint';
+}
+
+function submit() {
+  if (Object.keys(userAnswers).length < TOTAL) {
+    document.getElementById('warn-unanswered').style.display = 'block';
+    return;
+  }
+  showResult();
+}
+
+function showResult() {
+  document.getElementById('quiz-screen').classList.add('hidden');
+  let correct = 0;
+  for (const [i,v] of Object.entries(userAnswers))
+    if (QS[+i].ans === +v) correct++;
+  const wrong = TOTAL - correct;
+  const pct = Math.round((correct/TOTAL)*100);
+
+  document.getElementById('final-score').textContent = correct;
+  document.getElementById('r-correct').textContent = correct;
+  document.getElementById('r-wrong').textContent = wrong;
+  document.getElementById('r-pct').textContent = pct+'%';
+  document.getElementById('r-grade').textContent = pct;
+
+  let grade,sub,color;
+  if(pct>=90){grade='🏆 Luar Biasa!';sub='Kamu siap menghadapi ulangan!';color='#ffd166';}
+  else if(pct>=75){grade='🎉 Bagus Sekali!';sub='Sedikit lagi sempurna, terus semangat!';color='#06d6a0';}
+  else if(pct>=60){grade='👍 Cukup Baik';sub='Masih ada yang perlu dipelajari lagi.';color='#a8dadc';}
+  else if(pct>=40){grade='📚 Perlu Belajar Lagi';sub='Ulangi materi dan coba lagi ya!';color='#f4a261';}
+  else{grade='💪 Jangan Menyerah!';sub='Baca ulang rangkuman dan coba lagi!';color='#E63946';}
+
+  document.getElementById('score-circle').style.borderColor = color;
+  document.getElementById('final-score').style.color = color;
+  document.getElementById('result-grade').textContent = grade;
+  document.getElementById('result-sub').textContent = sub;
+  document.getElementById('result-screen').style.display = 'block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function restartQuiz() {
+  document.getElementById('result-screen').style.display = 'none';
+  startQuiz();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
